@@ -49,7 +49,7 @@ pg.display.set_caption('Tic-Tac-Toe')
 starting_window = pg.image.load('cover_image.png')
 X_img = pg.image.load('X_image.png')
 O_img = pg.image.load('Zero_image.png')
-#transforming the images size according to window height and length
+# resizing the images to fit the window and the cells
 starting_window = pg.transform.scale(starting_window, (width_for_gamewindow, height_for_gamewindow + 100))
 X_img = pg.transform.scale(X_img, (80, 80))
 O_img = pg.transform.scale(O_img, (80, 80))
@@ -167,18 +167,18 @@ def drawXO(row, col):
     # value to display
     board[row-1][col-1] = XO
 
-    if(XO == 'x'):
+    if(XO == 'X'):
 
         # passing x_img over the screen
         # at a coordinate position of
         # (pos_y, posx) defined in the
         # above code
         screen.blit(X_img, (posy, posx))
-        XO = 'o'
+        XO = 'O'
 
     else:
         screen.blit(O_img, (posy, posx))
-        XO = 'x'
+        XO = 'X'
     pg.display.update()
 #------------------------------------------
 #function for getting position of user click
@@ -218,8 +218,7 @@ def user_click():
     #where user clicks
     #by calling drawX0() AND check_win() funtions
     if(row and col and board[row-1][col-1] is None):
-        global XO
-
+    
         drawXO(row, col)
         check_win()
 #-----------------------
@@ -228,7 +227,7 @@ def user_click():
 def reset_game():
     global board, winner, XO, draw
     time.sleep(3)
-    XO = 'x'
+    XO = 'X'
     draw = False
     winner = None
     board = [[None]*3, [None]*3, [None]*3]
